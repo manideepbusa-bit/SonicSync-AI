@@ -1,92 +1,86 @@
-# SonicSync AI 🎧
-### Real-Time Contextual Audio Generation Using AI
+# SonicSync AI
 
-SonicSync AI is an AI-powered audio application that converts spoken context into environmental soundscapes. It transcribes recorded speech, identifies environmental contexts, generates matching ambient sounds, and combines them with the original voice into a single audio output.
+**Real-time Contextual Environmental Audio Generation**
 
-## 🚀 Project Overview
+SonicSync AI is a web application designed to connect spoken context
+with generated environmental sound. The intended experience is simple:
+speak about a scene or environment, identify the context, and generate a
+matching soundscape.
 
-Imagine speaking about a forest and hearing birds chirping, wind blowing, and other forest ambience alongside your voice.
+> **Project status:** This repository contains a React + TypeScript
+> frontend and a Python FastAPI backend. Actual sound generation depends
+> on the locally available MIRLI rendering service and the configured
+> audio model. Do not interpret the interface or concept visuals as
+> proof that every capability is deployed or production-ready.
 
-SonicSync AI aims to make this possible by combining speech recognition, contextual understanding, AI sound generation, and audio mixing.
+## Overview
 
-## ✨ Key Features
+SonicSync AI explores contextual audio generation by combining:
 
-- **Speech Recording:** Record voice directly through the browser.
-- **Noise Suppression:** Optional microphone noise suppression.
-- **Speech-to-Text:** Transcribe recordings using Whisper.
-- **Context Detection:** Identify environmental contexts from spoken content.
-- **AI Sound Generation:** Generate contextual environmental sounds.
-- **Audio Mixing:** Combine original speech and generated ambience.
-- **Final Audio Export:** Produce a downloadable WAV audio file.
+-   A browser-based interface for recording and interacting with the
+    application.
+-   Vosk-based speech recognition in the backend.
+-   Context-aware sound prompts.
+-   Audio generation through the configured MIRLI render API.
+-   A cinematic, responsive interface with animated visual elements.
 
-## 🌍 Supported Context Categories
+## Key components
 
-1. Forest
-2. Birds
-3. Dog
-4. Rain
-5. Ocean
-6. Traffic
-7. Wind
-8. Water
-9. Fire
-10. Train
-11. City
-12. Farm
+### Frontend
 
-## 🛠️ Technology Stack
+The frontend is built with React, TypeScript and Vite. The interface
+includes a cinematic introduction, navigation, animated visual sections
+and the audio-workflow interface.
 
-| Component | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Backend | Python, FastAPI |
-| Speech Recognition | Faster-Whisper |
-| Sound Generation | Stability AI Stable Audio through Mirli |
-| Audio Processing | Web Audio API |
-| Noise Suppression | RNNoise WASM |
-| Development Tools | VS Code, Git, GitHub |
+The visual layer uses:
 
-## 🏗️ System Architecture
+-   **Three.js** for 3D graphics.
+-   **GSAP** and **ScrollTrigger** for animation sequences.
+-   **Lenis** for smooth scrolling.
+-   **CSS** for responsive layout, transitions and reduced-motion
+    support.
 
-```text
-User
+### Backend
+
+The backend uses **Python**, **FastAPI** and **Uvicorn**.
+
+-   **Vosk** loads the English speech model from
+    `backend/vosk-model-small-en-us-0.15`.
+-   The WebSocket speech endpoint accepts raw mono PCM16 audio at 16
+    kHz.
+-   The sound-generation endpoint sends a prompt and generation settings
+    to the configured MIRLI render API and returns WAV audio.
+
+## Architecture
+
+``` text
+Browser
   |
-  v
-React Frontend
+  | React + TypeScript + Vite
+  | Three.js / GSAP / Lenis
   |
+  | HTTP + WebSocket
   v
-Voice Recording
+FastAPI backend
   |
-  v
-Noise Suppression
+  +--> Vosk speech recognition
   |
-  v
-FastAPI Backend
-  |
-  v
-Whisper Speech Transcription
-  |
-  v
-Context Detection
-  |
-  v
-Mirli AI Sound Generation
-  |
-  v
-Audio Mixing
-  |
-  v
-Final WAV Audio Output
+  +--> MIRLI render API
+          |
+          v
+      Audio generation model
+          |
+          v
+       WAV response
 ```
 
-## ⚙️ Project Structure
+## Repository structure
 
-```text
+``` text
 SonicSync-AI/
-│
 ├── backend/
-│   └── main.py
-│
+│   ├── main.py
+│   └── vosk-model-small-en-us-0.15/
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -96,97 +90,176 @@ SonicSync-AI/
 │   │   ├── index.css
 │   │   └── main.tsx
 │   ├── package.json
-│   └── vite.config.ts
-│
-├── .gitignore
+│   └── ...
 └── README.md
 ```
 
-## 💻 Installation and Setup
+## Requirements
 
-### Prerequisites
+-   Python 3.13 (or a compatible Python version supported by the
+    installed dependencies)
+-   Node.js and npm
+-   Git
+-   The Vosk model directory at `backend/vosk-model-small-en-us-0.15`
+-   A running MIRLI rendering service at the address configured in
+    `backend/main.py` for sound generation
 
-- Python 3.13
-- Node.js and npm
-- Git
-- Mirli local sound-generation service
-- Compatible AI sound-generation model
+Install frontend dependencies from the frontend directory:
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/manideepbusa-bit/SonicSync-AI.git
-cd SonicSync-AI
+``` bash
+cd frontend
+npm install
 ```
 
-### 2. Backend Setup
+Install backend dependencies using the project's Python environment and
+dependency list, if provided. If the repository does not include a
+backend requirements file, install the Python packages used by
+`backend/main.py` in accordance with your environment rather than
+assuming a requirements filename.
 
-Create and activate a Python virtual environment:
+## Run locally
 
-```cmd
-python -m venv .venv
-.venv\Scripts\activate
+Open two terminals from the repository root.
+
+### 1. Start the backend
+
+``` powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+cd backend
+uvicorn main:app --reload
 ```
 
-Install the required backend dependencies according to the backend imports and configuration.
+If your virtual environment is already active at the repository root, do
+not activate it again.
 
-Start the backend:
+Backend URLs:
 
-```cmd
-uvicorn backend.main:app --reload --reload-dir backend
-```
+-   API root: http://127.0.0.1:8000/
+-   Health check: http://127.0.0.1:8000/health
+-   Interactive API docs: http://127.0.0.1:8000/docs
 
-Backend address:
+### 2. Start the frontend
 
-`http://127.0.0.1:8000`
+In the second terminal:
 
-### 3. Frontend Setup
-
-Open another terminal:
-
-```cmd
+``` bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Frontend address:
+Open the local URL printed by Vite (commonly http://localhost:5173).
 
-`http://localhost:5173`
+Keep both terminals running while using the application.
 
-### 4. Sound Generation Service
+## Backend API
 
-Start the Mirli local service and ensure its rendering API is available at:
+  -----------------------------------------------------------------------
+  Method                  Path                    Purpose
+  ----------------------- ----------------------- -----------------------
+  `GET`                   `/`                     Backend welcome/status
+                                                  response
 
-`http://127.0.0.1:17494/api/render`
+  `GET`                   `/health`               Health status and
+                                                  speech sample rate
 
-The backend uses this service for environmental sound generation.
+  `WebSocket`             `/ws/transcribe`        Receives mono PCM16
+                                                  audio at 16 kHz and
+                                                  streams Vosk
+                                                  transcription messages
 
-## 🔄 Application Workflow
+  `POST`                  `/generate-sound`       Sends a sound prompt to
+                                                  the configured MIRLI
+                                                  render service and
+                                                  returns WAV audio
+  -----------------------------------------------------------------------
 
-1. The user records speech through the application.
-2. Noise suppression can be enabled or disabled.
-3. The recorded audio is sent to the backend.
-4. Whisper converts speech into text.
-5. The application identifies relevant environmental contexts.
-6. Mirli generates the corresponding environmental ambience.
-7. The original voice and generated ambience are mixed.
-8. The final audio is exported as a WAV file.
+### Sound generation request
 
-## 🎯 Project Objective
+The `/generate-sound` endpoint accepts a JSON body with these fields:
 
-The objective of SonicSync AI is to explore how artificial intelligence can connect human speech with contextual environmental audio generation.
+``` json
+{
+  "prompt": "Forest ambience with birds singing",
+  "duration_s": 5,
+  "steps": 8,
+  "cfg": 1
+}
+```
 
-Potential applications include:
+The backend validates the prompt length (3--1000 characters), duration
+(greater than 0 and up to 120 seconds), steps (at least 1) and CFG
+(0--3).
 
-- Immersive storytelling
-- Audio content creation
-- Educational experiences
-- Interactive media
-- Creative sound design
+### Speech WebSocket format
 
-## 🚧 Current Development Status
+Connect to:
 
-SonicSync AI is an ongoing development project. Features and integrations are being tested and improved.
+``` text
+ws://127.0.0.1:8000/ws/transcribe
+```
 
-The application currently follows a recorded-audio processing workflow
+The client must send raw mono PCM16 audio at a 16 kHz sample rate. The
+server sends JSON messages indicating readiness, partial transcription,
+final transcription or an error.
+
+## Configuration notes
+
+The backend currently configures the MIRLI render endpoint in
+`backend/main.py`:
+
+``` python
+MIRLI_API_URL = "http://127.0.0.1:17494/api/render"
+```
+
+Make sure the rendering service is running and reachable at that address
+before testing sound generation. The Vosk model directory must also
+exist at the path expected by the backend.
+
+## Troubleshooting
+
+-   **Frontend does not load:** confirm `npm install` completed in
+    `frontend`, then run `npm run dev` there.
+-   **API docs do not load:** confirm the backend terminal shows Uvicorn
+    running on port `8000`.
+-   **Speech recognition does not start:** check microphone permission
+    and ensure the client sends mono PCM16 audio at 16 kHz.
+-   **Sound generation fails or times out:** confirm the MIRLI service
+    is running at the configured URL and check its logs.
+-   **Vosk model error:** verify that
+    `backend/vosk-model-small-en-us-0.15` exists and contains the model
+    files.
+
+## Development notes
+
+-   Keep backend audio-processing and API contracts unchanged when
+    making frontend-only visual updates.
+-   Run a frontend production build before committing changes:
+
+``` bash
+cd frontend
+npm run build
+```
+
+-   Review changes before pushing:
+
+``` bash
+git status
+git diff
+git add README.md
+git commit -m "Improve SonicSync AI documentation"
+git push origin main
+```
+
+## Disclaimer
+
+SonicSync AI is a development project. Performance, latency, real-time
+behavior, noise suppression and model output quality depend on the
+connected browser, audio hardware, backend configuration and
+audio-generation service. Verify each feature in the running application
+before describing it as fully implemented.
+
+------------------------------------------------------------------------
+
+**Repository:** https://github.com/manideepbusa-bit/SonicSync-AI
