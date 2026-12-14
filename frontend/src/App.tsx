@@ -292,7 +292,19 @@ export default function App() {
   }
 
   return <main className="site-shell" id="top">
-    <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><i /><i /><i /><i /></span><span>SONICSYNC<sup>®</sup><small>INTELLIGENT AUDIO STUDIO</small></span></a><nav><a href="#vision">VISION</a><a href="#studio">STUDIO</a><a href="#technology">TECHNOLOGY</a></nav><a className="nav-cta" href="#studio">ENTER STUDIO <b>↗</b></a></header>
+    <div className="cinematic-intro" aria-hidden="true">
+      <div className="intro-slab intro-slab-a" />
+      <div className="intro-slab intro-slab-b" />
+      <div className="intro-slab intro-slab-c" />
+      <div className="intro-slab intro-slab-d" />
+      <div className="intro-center">
+        <span className="intro-kicker">AN INTELLIGENT AUDIO EXPERIENCE</span>
+        <strong>SONIC<span>SYNC</span></strong>
+        <small>YOUR VOICE. YOUR WORLD. YOUR SOUND.</small>
+      </div>
+      <span className="intro-counter">SS—001 / 2026</span>
+    </div>
+    <header className="topbar"><a className="brand" href="#top"><span className="brand-mark"><i /><i /><i /><i /></span><span>SONICSYNC<sup>®</sup><small>INTELLIGENT AUDIO STUDIO</small></span></a><nav className="nav-pills"><a className="nav-pill" href="#vision">VISION <span>↘</span></a><a className="nav-pill" href="#studio">STUDIO <span>↘</span></a><a className="nav-pill" href="#technology">TECH <span>↘</span></a></nav><a className="nav-cta nav-cta-3d" href="#studio"><span className="nav-cta-orb">✳</span> ENTER STUDIO <b>↗</b></a></header>
     <section className="hero"><div className="hero-copy"><div className="eyebrow"><span className="pulse" /> REALITY, REIMAGINED THROUGH SOUND</div><h1>GIVE YOUR<br /><em>STORY</em> A<br />SOUND.</h1><p>Your words create a world. SonicSync listens, understands the scene, and builds an immersive soundscape around your voice.</p><div className="hero-actions"><a className="button lime-button" href="#studio">START CREATING <b>↗</b></a><a className="quiet-link" href="#vision">EXPLORE THE EXPERIENCE ↓</a></div><div className="hero-caption"><span>01 / 04</span><i /> CONTEXTUAL AUDIO GENERATION</div></div><div className="hero-visual"><div className="visual-grid" /><div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><ThreeHero /><div className="visual-label label-top"><span className="pulse" /> AUDIO INTELLIGENCE <b>ACTIVE</b></div><div className="visual-label label-bottom">SOUND IS A NEW DIMENSION <b>↗</b></div><div className="visual-coord">SS—001 / 2026</div></div><div className="hero-scroll">SCROLL TO EXPLORE <span /></div></section>
     <section className="story-sequence" id="experience" aria-label="The SonicSync experience">
       <div className="story-noise" />
